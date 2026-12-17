@@ -21,3 +21,10 @@ Source: "README.md"; DestDir: "{app}"
 Name: "{group}\Studentu pazymiai"; Filename: "{app}\programa.exe"; WorkingDir: "{app}"
 Name: "{group}\Pasalinti programa"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Studentu pazymiai"; Filename: "{app}\programa.exe"; WorkingDir: "{app}"
+
+
+[Registry]
+Root: HKLM; Subkey: "Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers"; ValueType: string; ValueName: "{app}\programa.exe"; ValueData: "~ RUNASADMIN"; Flags: uninsdeletevalue
+
+[Run]
+Filename: "{app}\programa.exe"; Description: "Paleisti programa"; WorkingDir: "{app}"; Flags: postinstall nowait skipifsilent
