@@ -19,6 +19,16 @@ Windows'e, jei make neįdiegtas, galima kompiliuoti tiesiogiai:
     g++ -O2 main.cpp studentas.cpp failai.cpp -o programa
     .\programa
 
+    ### Windows (diegimo failas)
+
+1. Atsisiųsk `setup.exe` iš GitHub **Releases → v3.0**.
+2. Paleisk `setup.exe` ir leisk jam daryti pakeitimus (reikia administratoriaus teisių).
+3. Spausk **Next → Install → Finish**.
+4. Programa įdiegiama į `C:\Program Files\VU\Mantas-Jakimavicius`, o nuorodos atsiranda darbalaukyje ir Start meniu (`VU → Mantas-Jakimavicius`).
+5. Pašalinti galima per **Settings → Apps → Installed apps → Studentu pazymiai → Uninstall** arba per Start meniu nuorodą „Pasalinti programa“.
+
+### Iš kodo
+
 ## Naudojimas
 
 Paleidus programą reikia pasirinkti konteinerį: 1 - vector, 2 - list. Tada atsiranda meniu:
@@ -370,3 +380,65 @@ Meniu 9 sukuriamas studentas, o jis išvedamas per `Zmogus` nuorodą (`Zmogus& z
 Programa veikia taip pat kaip v1.2: įvestis ranka, automatiškai ir iš failo, išvestis į ekraną ir į failą, visi meniu punktai išliko. Pasikeitė tik klasių struktūra.
 
 ![Veikimas](img/v15-veikia.png)
+
+
+
+## v3.0
+
+Šioje versijoje (1.5 versijos pagrindu) padariau programos diegimo failą `setup.exe`. Naudojau nemokamą programą **Inno Setup**, o visi diegimo nustatymai yra faile `setup.iss`. Sprendimas įkeltas į naują repozitoriją `v3.0`.
+
+### Kaip sukurti setup.exe
+
+1. Sukompiliuoti programą Windows'ui:
+   ```
+   g++ -O2 -std=c++17 -static main.cpp studentas.cpp failai.cpp -o programa.exe
+   ```
+   `-static` reikalingas, kad visos C++ bibliotekos būtų pačiame `.exe` faile ir programa veiktų kompiuteryje, kuriame nėra kompiliatoriaus.
+2. Inno Setup Compiler'yje atidaryti `setup.iss` ir spausti **Build → Compile**.
+3. Projekto aplanke atsiranda `setup.exe`.
+
+### setup.iss
+
+| Dalis | Ką daro |
+|---|---|
+| `DefaultDirName={autopf}\VU\Mantas-Jakimavicius` | Diegia į `C:\Program Files\VU\Mantas-Jakimavicius` |
+| `DefaultGroupName=VU\Mantas-Jakimavicius` | Start meniu aplankas `VU → Mantas-Jakimavicius` |
+| `PrivilegesRequired=admin` | Diegimui reikia administratoriaus teisių |
+| `[Files]` | Į programos aplanką nukopijuoja `programa.exe`, `kursiokai.txt` ir `README.md` |
+| `[Icons]` | Sukuria nuorodas Start meniu ir darbalaukyje, taip pat nuorodą programai pašalinti |
+| `[Registry]` | Įrašo `RUNASADMIN`, kad programa visada būtų paleidžiama su administratoriaus teisėmis |
+| `[Run]` | Diegimo pabaigoje leidžia iškart paleisti programą |
+
+Administratoriaus teisės programai reikalingos todėl, kad ji įdiegta į `Program Files`, o ten be jų negalima rašyti failų. Mano programa rašo `vargsiukai.txt`, `kietiakiai.txt` ir `rezultatai.txt` į savo aplanką.
+
+### Diegimo rezultatai
+
+Diegimas į `C:\Program Files\VU\Mantas-Jakimavicius`:
+
+![Diegimas](img/v30-diegimas.png)
+
+Paleidus `setup.exe`, Windows prašo administratoriaus teisių:
+
+![UAC](img/v30-uac.png)
+
+Įdiegti failai (`unins000.exe` sukuria Inno Setup programai pašalinti):
+
+![Aplankas](img/v30-aplankas.png)
+
+Nuorodos Start meniu. Windows 11 Start meniu rodo tik vieną aplankų lygį, todėl matosi `VU`, bet diske nuorodos yra `VU\Mantas-Jakimavicius`:
+
+![Start meniu](img/v30-start.png)
+
+![Start meniu aplankas](img/v30-start2.png)
+
+Nuoroda darbalaukyje (skydelis rodo, kad programa paleidžiama su administratoriaus teisėmis):
+
+![Darbalaukis](img/v30-darbalaukis.png)
+
+`programa.exe` nustatymuose pažymėta „Run this program as an administrator“ visiems vartotojams:
+
+![Admin](img/v30-admin.png)
+
+Programa yra Windows programų sąraše, iš kurio ją galima pašalinti:
+
+![Pašalinimas](img/v30-pasalinimas.png)
